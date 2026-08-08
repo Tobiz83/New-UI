@@ -1,0 +1,209 @@
+<!-- @dsCard group="Dashboard" viewport="1440x860" subtitle="Overview, creators, calendar, payouts — click-through" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorOps — Dashboard</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<style>html,body{height:100%;}#root{height:100vh;}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.addEventListener('error', function(e){ console.error('GLOBAL ERROR', e.message, e.filename, e.lineno, e.error && e.error.stack); });
+</script>
+<script type="text/babel" data-presets="react">
+const { Sidebar, Topbar, Tabs, Button, IconButton, Tag, Badge, StatCard, Card, Table, Dialog, Input, Select } = window.CreatorOps;
+
+const NAV = [
+  { id: 'overview', label: 'Overview', icon: <i className="ph ph-house" style={{fontSize:18}}/> },
+  { id: 'creators', label: 'Creators', icon: <i className="ph ph-users" style={{fontSize:18}}/> },
+  { id: 'calendar', label: 'Content calendar', icon: <i className="ph ph-calendar-blank" style={{fontSize:18}}/> },
+  { id: 'payouts', label: 'Payouts', icon: <i className="ph ph-currency-circle-dollar" style={{fontSize:18}}/> },
+];
+
+const CREATORS = [
+  { name: '@lunaraedits', platform: 'TikTok', followers: '482K', tier: 'Macro', status: 'Active' },
+  { name: '@fitwithmax', platform: 'TikTok', followers: '112K', tier: 'Micro', status: 'Paused' },
+  { name: '@thriftwithtia', platform: 'TikTok', followers: '890K', tier: 'Macro', status: 'Active' },
+  { name: '@dev.dana', platform: 'TikTok', followers: '38K', tier: 'Nano', status: 'Active' },
+  { name: '@snackpackjay', platform: 'TikTok', followers: '265K', tier: 'Micro', status: 'Active' },
+];
+
+const PAYOUTS = [
+  { creator: '@lunaraedits', campaign: 'Summer Haul', amount: '$2,400', due: 'Aug 12', status: 'Due' },
+  { creator: '@fitwithmax', campaign: 'Fit Reset', amount: '$900', due: 'Aug 14', status: 'Due' },
+  { creator: '@thriftwithtia', campaign: 'Summer Haul', amount: '$3,100', due: 'Aug 09', status: 'Overdue' },
+  { creator: '@dev.dana', campaign: 'Launch Week', amount: '$450', due: 'Aug 20', status: 'Scheduled' },
+];
+
+const CALENDAR = [
+  { date: 'Mon Aug 10', creator: '@lunaraedits', title: 'Unboxing — Summer Haul', status: 'Scheduled' },
+  { date: 'Tue Aug 11', creator: '@dev.dana', title: 'Day-in-the-life', status: 'Draft' },
+  { date: 'Wed Aug 12', creator: '@thriftwithtia', title: 'Try-on haul', status: 'Scheduled' },
+  { date: 'Fri Aug 14', creator: '@snackpackjay', title: 'Taste test — Launch Week', status: 'Awaiting approval' },
+];
+
+function statusTag(status) {
+  const map = { Active: 'success', Paused: 'neutral', Due: 'accent', Overdue: 'danger', Scheduled: 'navy', Draft: 'neutral', 'Awaiting approval': 'accent' };
+  return <Tag variant={map[status] || 'neutral'}>{status}</Tag>;
+}
+
+function Overview() {
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:24}}>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:16}}>
+        <StatCard label="Active creators" value="128" delta="+6 this month" deltaDirection="up" />
+        <StatCard label="Live campaigns" value="7" delta="+2 this month" deltaDirection="up" />
+        <StatCard label="Payouts due" value="4" delta="1 overdue" deltaDirection="down" />
+        <StatCard label="Avg. engagement" value="6.8%" delta="+0.4pt" deltaDirection="up" />
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'2fr 1fr',gap:16}}>
+        <Card kicker="Campaign" title="Active campaigns" elevation="sm">
+          <div style={{display:'flex',flexDirection:'column',gap:12,marginTop:12}}>
+            {[['Summer Haul','12 creators · $18,400 budget','72%'],['Launch Week','5 creators · $6,200 budget','34%'],['Fall Preview','3 creators · $4,000 budget','8%']].map(([t,m,p])=>(
+              <div key={t} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid var(--border-subtle)'}}>
+                <div>
+                  <div style={{font:'600 14px var(--font-body)'}}>{t}</div>
+                  <div style={{font:'var(--text-body-sm)',color:'var(--text-muted)'}}>{m}</div>
+                </div>
+                <div style={{width:100,height:6,background:'var(--color-neutral-200)',borderRadius:'var(--radius-full)',overflow:'hidden'}}>
+                  <div style={{width:p,height:'100%',background:'var(--brand-accent)'}}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card kicker="Activity" title="Recent" elevation="sm">
+          <div style={{display:'flex',flexDirection:'column',gap:14,marginTop:12,font:'var(--text-body-sm)'}}>
+            <div><b>@thriftwithtia</b> posted for Summer Haul <span style={{color:'var(--text-muted)'}}>· 2h ago</span></div>
+            <div><b>Payout</b> sent to @lunaraedits <span style={{color:'var(--text-muted)'}}>· 5h ago</span></div>
+            <div><b>@dev.dana</b> submitted content for review <span style={{color:'var(--text-muted)'}}>· 1d ago</span></div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function Creators({ onRemove }) {
+  const [tab, setTab] = React.useState('all');
+  const [query, setQuery] = React.useState('');
+  const rows = CREATORS.filter(c => (tab==='all'|| (tab==='active'&&c.status==='Active') || (tab==='paused'&&c.status==='Paused')) && c.name.toLowerCase().includes(query.toLowerCase()));
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:16}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+        <Tabs tabs={[{id:'all',label:'All'},{id:'active',label:'Active'},{id:'paused',label:'Paused'}]} activeId={tab} onChange={setTab} />
+        <div style={{width:240}}><Input placeholder="Search creators" value={query} onChange={(e)=>setQuery(e.target.value)} /></div>
+      </div>
+      <Table
+        columns={[
+          {key:'name', label:'Creator'},
+          {key:'platform', label:'Platform'},
+          {key:'followers', label:'Followers'},
+          {key:'tier', label:'Tier'},
+          {key:'status', label:'Status', render:(r)=>statusTag(r.status)},
+          {key:'actions', label:'', render:(r)=>(
+            <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}>
+              <Button size="sm" variant="secondary">View</Button>
+              <Button size="sm" variant="danger" onClick={()=>onRemove(r.name)}>Remove</Button>
+            </div>
+          )},
+        ]}
+        rows={rows}
+      />
+    </div>
+  );
+}
+
+function Calendar() {
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:12}}>
+      {CALENDAR.map((c,i)=>(
+        <div key={i} className="card" style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 20px'}}>
+          <div style={{display:'flex',gap:20,alignItems:'center'}}>
+            <div style={{font:'600 13px var(--font-body)',color:'var(--text-muted)',width:90}}>{c.date}</div>
+            <div>
+              <div style={{font:'600 14px var(--font-body)'}}>{c.title}</div>
+              <div style={{font:'var(--text-body-sm)',color:'var(--text-muted)'}}>{c.creator}</div>
+            </div>
+          </div>
+          {statusTag(c.status)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Payouts({ onApprove }) {
+  return (
+    <Table
+      columns={[
+        {key:'creator', label:'Creator'},
+        {key:'campaign', label:'Campaign'},
+        {key:'amount', label:'Amount'},
+        {key:'due', label:'Due'},
+        {key:'status', label:'Status', render:(r)=>statusTag(r.status)},
+        {key:'actions', label:'', render:(r)=> r.status !== 'Scheduled' ? <Button size="sm" variant="accent" onClick={()=>onApprove(r)}>Approve</Button> : <Button size="sm" variant="ghost" disabled>Scheduled</Button>},
+      ]}
+      rows={PAYOUTS}
+    />
+  );
+}
+
+function App() {
+  const [view, setView] = React.useState('overview');
+  const [confirm, setConfirm] = React.useState(null);
+  const titles = { overview: 'Overview', creators: 'Creators', calendar: 'Content calendar', payouts: 'Payouts' };
+  return (
+    <div style={{display:'flex',height:'100%'}}>
+      <Sidebar items={NAV} activeId={view} onSelect={setView} />
+      <div style={{flex:1,display:'flex',flexDirection:'column',minWidth:0}}>
+        <Topbar title={titles[view]} actions={
+          <>
+            <IconButton icon={<i className="ph ph-magnifying-glass"/>} aria-label="Search" />
+            <span style={{position:'relative'}}>
+              <IconButton icon={<i className="ph ph-bell"/>} aria-label="Notifications" />
+              <span style={{position:'absolute',top:2,right:2}}><Badge count={2}/></span>
+            </span>
+            {view==='creators' && <Button variant="accent">Add creator</Button>}
+            {view==='payouts' && <Button variant="primary">Export</Button>}
+          </>
+        }/>
+        <div style={{flex:1,overflow:'auto',padding:24,background:'var(--surface-page)'}}>
+          {view==='overview' && <Overview/>}
+          {view==='creators' && <Creators onRemove={(name)=>setConfirm({type:'remove', name})}/>}
+          {view==='calendar' && <Calendar/>}
+          {view==='payouts' && <Payouts onApprove={(row)=>setConfirm({type:'approve', row})}/>}
+        </div>
+      </div>
+      <Dialog
+        open={!!confirm}
+        title={confirm && confirm.type==='remove' ? `Remove ${confirm.name}?` : `Approve payout?`}
+        onClose={()=>setConfirm(null)}
+        actions={<>
+          <Button variant="secondary" onClick={()=>setConfirm(null)}>Cancel</Button>
+          <Button variant={confirm && confirm.type==='remove'?'danger':'accent'} onClick={()=>setConfirm(null)}>{confirm && confirm.type==='remove'?'Remove':'Approve'}</Button>
+        </>}
+      >
+        {confirm && confirm.type==='remove' ? `This removes ${confirm.name} from the roster. This can't be undone.` : (confirm ? `Send ${confirm.row.amount} to ${confirm.row.creator} for ${confirm.row.campaign}.` : '')}
+      </Dialog>
+    </div>
+  );
+}
+
+try {
+  ReactDOM.render(<App/>, document.getElementById('root'));
+} catch (e) {
+  console.error('RENDER ERROR', e.message, e.stack);
+  document.getElementById('root').innerText = 'Error: ' + e.message;
+}
+</script>
+</body>
+</html>

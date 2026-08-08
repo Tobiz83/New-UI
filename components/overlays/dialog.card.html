@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Dialog" -->
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<script type="text/babel">
+const { Dialog, Button } = window.CreatorOps;
+function Demo() {
+  return (
+    <div style={{position:'relative',height:280,background:'var(--surface-sunken)',borderRadius:'var(--radius-lg)'}}>
+      <Dialog open title="Remove creator?" actions={<><Button variant="secondary">Cancel</Button><Button variant="danger">Remove</Button></>}>
+        This removes @fitwithmax from the roster. This can't be undone.
+      </Dialog>
+    </div>
+  );
+}
+ReactDOM.render(<Demo />, document.getElementById('root'));
+</script>
+<div id="root"></div>

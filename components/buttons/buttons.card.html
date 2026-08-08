@@ -1,0 +1,30 @@
+<!-- @dsCard group="Components" viewport="700x220" name="Buttons" -->
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<script type="text/babel">
+const { Button, IconButton } = window.CreatorOps;
+function Demo() {
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:16,fontFamily:'var(--font-body)'}}>
+      <div style={{display:'flex',gap:12}}>
+        <Button variant="accent">Approve payout</Button>
+        <Button variant="primary">Save changes</Button>
+        <Button variant="secondary">Cancel</Button>
+        <Button variant="ghost">Skip</Button>
+        <Button variant="danger">Remove creator</Button>
+        <Button variant="primary" disabled>Disabled</Button>
+      </div>
+      <div style={{display:'flex',gap:12,alignItems:'center'}}>
+        <Button size="sm" variant="secondary">Small</Button>
+        <Button size="lg" variant="accent">Large CTA</Button>
+        <IconButton icon={<i className="ph ph-bell" />} aria-label="Notifications" />
+      </div>
+    </div>
+  );
+}
+ReactDOM.render(<Demo />, document.getElementById('root'));
+</script>
+<div id="root"></div>

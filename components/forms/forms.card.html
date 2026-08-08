@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Forms" -->
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<script type="text/babel">
+const { Input, Select, Checkbox, Switch, Radio } = window.CreatorOps;
+function Demo() {
+  return (
+    <div style={{display:'flex',flexDirection:'column',gap:18,fontFamily:'var(--font-body)',maxWidth:340}}>
+      <Input label="Creator handle" placeholder="@handle" />
+      <Select label="Platform" options={[{value:'tiktok',label:'TikTok'},{value:'ig',label:'Instagram'}]} />
+      <div style={{display:'flex',gap:16}}>
+        <Radio name="tier" label="Nano" defaultChecked />
+        <Radio name="tier" label="Micro" />
+      </div>
+      <Checkbox label="Auto-approve under $500" defaultChecked />
+      <Switch label="Email notifications" checked={true} onChange={()=>{}} />
+    </div>
+  );
+}
+ReactDOM.render(<Demo />, document.getElementById('root'));
+</script>
+<div id="root"></div>

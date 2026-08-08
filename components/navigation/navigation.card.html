@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Navigation" -->
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<script type="text/babel">
+const { Sidebar, Topbar, Tabs, Button } = window.CreatorOps;
+function Demo() {
+  const [tab, setTab] = React.useState('all');
+  return (
+    <div style={{display:'flex',height:260,border:'1px solid var(--border-subtle)',borderRadius:'var(--radius-lg)',overflow:'hidden'}}>
+      <Sidebar items={[{id:'overview',label:'Overview'},{id:'creators',label:'Creators'},{id:'payouts',label:'Payouts'}]} activeId="creators" />
+      <div style={{flex:1,display:'flex',flexDirection:'column'}}>
+        <Topbar title="Creators" actions={<Button variant="accent" size="sm">Add creator</Button>} />
+        <div style={{padding:'16px 24px'}}>
+          <Tabs tabs={[{id:'all',label:'All'},{id:'active',label:'Active'},{id:'paused',label:'Paused'}]} activeId={tab} onChange={setTab} />
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.render(<Demo />, document.getElementById('root'));
+</script>
+<div id="root"></div>

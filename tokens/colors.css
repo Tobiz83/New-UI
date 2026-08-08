@@ -1,0 +1,71 @@
+:root {
+  /* Neutral ramp — light UI surfaces, borders, text */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #F3F4F6;
+  --color-neutral-200: #E5E7EB;
+  --color-neutral-300: #D1D5DB;
+  --color-neutral-400: #9CA3AF;
+  --color-neutral-500: #6B7280;
+  --color-neutral-600: #4B5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1F2937;
+  --color-neutral-900: #111827;
+
+  /* Navy — primary brand ramp (chrome, headings, primary actions) */
+  --color-navy-50: #EFF6FF;
+  --color-navy-100: #DBEAFE;
+  --color-navy-200: #BFDBFE;
+  --color-navy-300: #93C5FD;
+  --color-navy-400: #3B82F6;
+  --color-navy-500: #1959A8;
+  --color-navy-600: #164A8A;
+  --color-navy-700: #123A6D;
+  --color-navy-800: #0D2A4F;
+  --color-navy-900: #09192E;
+
+  /* Orange — accent ramp (CTAs, progress, attention) */
+  --color-orange-50: #FFF7ED;
+  --color-orange-100: #FFEDD5;
+  --color-orange-200: #FED7AA;
+  --color-orange-300: #FDBA74;
+  --color-orange-400: #FB923C;
+  --color-orange-500: #F97316;
+  --color-orange-600: #EA580C;
+  --color-orange-700: #C2410C;
+  --color-orange-800: #9A3412;
+  --color-orange-900: #7C2D12;
+
+  /* Semantic */
+  --color-success-500: #15803D;
+  --color-success-100: #F0FDF4;
+  --color-success-700: #15803D;
+  --color-danger-500: #DC2626;
+  --color-danger-100: #FEE2E2;
+  --color-danger-700: #B91C1C;
+  --color-warning-500: var(--color-orange-600);
+  --color-warning-100: var(--color-orange-50);
+  --color-warning-700: var(--color-orange-800);
+  --color-info-500: var(--color-navy-500);
+  --color-info-100: var(--color-navy-50);
+
+  /* Semantic aliases — what components reference */
+  --surface-page: #EEF1F6;
+  --surface-card: var(--color-neutral-0);
+  --surface-sunken: var(--color-neutral-50);
+  --surface-inverse: var(--color-navy-900);
+  --border-subtle: var(--color-neutral-100);
+  --border-default: var(--color-neutral-200);
+  --text-heading: var(--color-navy-900);
+  --text-primary: var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-500);
+  --text-muted: var(--color-neutral-400);       /* decorative / disabled only */
+  --text-label-muted: var(--color-neutral-500); /* uppercase micro-labels ON WHITE surfaces (4.83:1) */
+  --text-label-on-page: var(--color-neutral-600); /* micro-labels on the page ground (7.0:1) */
+  --text-inverse: var(--color-neutral-0);
+  --brand-primary: var(--color-navy-500);
+  --brand-primary-strong: var(--color-navy-900);
+  --brand-accent: var(--color-orange-600);
+  --brand-accent-strong: var(--color-orange-700);
+  --focus-ring: var(--color-orange-600);
+}

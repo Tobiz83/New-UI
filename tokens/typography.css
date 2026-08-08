@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap');
+
+:root {
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+
+  --text-display: 700 30px/1.1 var(--font-display);
+  --text-h1: 700 24px/1.15 var(--font-display);
+  --text-h2: 700 20px/1.2 var(--font-display);
+  --text-h3: 700 16px/1.25 var(--font-display);
+  --text-body-lg: 400 15px/1.5 var(--font-body);
+  --text-body: 400 14px/1.5 var(--font-body);
+  --text-body-sm: 400 13px/1.45 var(--font-body);
+  --text-label: 500 11px/1.2 var(--font-body);
+  --text-cta: 700 14px/1 var(--font-display);
+  --letter-label: 0.07em;
+  --letter-cta: 0.05em;
+}

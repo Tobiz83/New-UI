@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x220" name="Surfaces" -->
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+<script src="../../assets/ds-preview-bundle.js"></script>
+<script type="text/babel">
+const { Card, StatCard } = window.CreatorOps;
+function Demo() {
+  return (
+    <div style={{display:'flex',gap:16,fontFamily:'var(--font-body)'}}>
+      <StatCard label="Active creators" value="128" delta="+6 this month" deltaDirection="up" />
+      <StatCard label="Payouts overdue" value="3" delta="+2 vs last week" deltaDirection="down" />
+      <Card kicker="Campaign" title="Summer Haul" meta="Ends Aug 30" elevation="md">4 creators active, $12,400 budget</Card>
+    </div>
+  );
+}
+ReactDOM.render(<Demo />, document.getElementById('root'));
+</script>
+<div id="root"></div>
